@@ -50,12 +50,6 @@ export function ChatInputBox() {
               <Paperclip className="h-3.5 w-3.5" />
               Anexar
             </button>
-            <button
-              className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
-            >
-              <Mic className="h-3.5 w-3.5" />
-              Voz
-            </button>
           </div>
 
           <button

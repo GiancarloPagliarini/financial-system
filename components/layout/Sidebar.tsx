@@ -1,16 +1,121 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import {
   Users,
   MessageSquare,
   BarChart2,
   Settings,
   BriefcaseBusiness,
+  LogOut,
+  ChevronUp,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+
+function UserMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  return (
+    <div ref={ref} className="relative px-4 py-4">
+      {/* Popover */}
+      {open && (
+        <div
+          className="absolute bottom-full left-3 right-3 mb-2 overflow-hidden"
+          style={{
+            background: "#2C2C2A",
+            border: "1px solid rgba(248,248,246,0.10)",
+            borderRadius: "10px",
+            boxShadow: "0 8px 32px rgba(0,0,0,0.40)",
+          }}
+        >
+          {/* User info header */}
+          <div
+            className="px-4 py-3"
+            style={{ borderBottom: "1px solid rgba(248,248,246,0.07)" }}
+          >
+            <p className="text-[12px] font-semibold text-foreground/90">Giancarlo P.</p>
+            <p
+              className="text-[11px] text-muted-foreground/55 mt-0.5"
+              style={{ fontFamily: "var(--font-geist-mono), monospace" }}
+            >
+              admin@escritorio.com.br
+            </p>
+          </div>
+
+          {/* Actions */}
+          <div className="p-1.5 flex flex-col gap-0.5">
+            <button
+              onClick={() => { setOpen(false); router.push("/configuracoes"); }}
+              className="flex w-full items-center gap-2.5 px-3 py-2 text-[12px] text-foreground/80 rounded-lg transition-all text-left"
+              onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(248,248,246,0.06)"; e.currentTarget.style.color = "#F8F8F6"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = ""; }}
+            >
+              <Settings className="h-3.5 w-3.5 shrink-0" style={{ color: "#9A9A95" }} />
+              Configurações
+            </button>
+
+            <div className="my-1 h-px" style={{ background: "rgba(248,248,246,0.06)" }} />
+
+            <button
+              onClick={() => { setOpen(false); router.push("/login"); }}
+              className="flex w-full items-center gap-2.5 px-3 py-2 text-[12px] rounded-lg transition-all text-left"
+              style={{ color: "rgba(248,78,78,0.80)" }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(248,78,78,0.07)"; e.currentTarget.style.color = "#f87171"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "rgba(248,78,78,0.80)"; }}
+            >
+              <LogOut className="h-3.5 w-3.5 shrink-0" />
+              Sair
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Trigger */}
+      <button
+        onClick={() => setOpen(!open)}
+        className="flex w-full items-center gap-3 rounded-lg px-2 py-2 transition-all"
+        style={{
+          background: open ? "rgba(248,248,246,0.05)" : "transparent",
+        }}
+        onMouseEnter={(e) => { if (!open) e.currentTarget.style.background = "rgba(248,248,246,0.04)"; }}
+        onMouseLeave={(e) => { if (!open) e.currentTarget.style.background = "transparent"; }}
+      >
+        <Avatar className="h-7 w-7 rounded-sm shrink-0">
+          <AvatarFallback className="rounded-sm text-[11px] font-semibold bg-transparent text-sidebar-foreground/70">
+            GP
+          </AvatarFallback>
+        </Avatar>
+        <div className="min-w-0 flex-1 text-left">
+          <p className="truncate text-[12px] font-medium text-sidebar-foreground/95">
+            Giancarlo P.
+          </p>
+          <p className="text-[10px] text-sidebar-foreground/60 uppercase tracking-widest" style={{ letterSpacing: "0.12em" }}>
+            Administrador
+          </p>
+        </div>
+        <ChevronUp
+          className="h-3.5 w-3.5 shrink-0 transition-transform text-sidebar-foreground/40"
+          style={{ transform: open ? "rotate(0deg)" : "rotate(180deg)" }}
+        />
+      </button>
+    </div>
+  );
+}
 
 const navItems = [
   { label: "Clientes", href: "/", icon: Users },
@@ -102,23 +207,7 @@ export function Sidebar() {
       <div className="mx-5 mt-4 h-px bg-sidebar-border" />
 
       {/* User profile */}
-      <div className="px-4 py-4">
-        <div className="flex items-center gap-3">
-          <Avatar className="h-7 w-7 rounded-sm">
-            <AvatarFallback className="rounded-sm text-[11px] font-semibold bg-transparent text-sidebar-foreground/70">
-              GP
-            </AvatarFallback>
-          </Avatar>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[12px] font-medium text-sidebar-foreground/95">
-              Giancarlo P.
-            </p>
-            <p className="text-[10px] text-sidebar-foreground/60 uppercase tracking-widest" style={{ letterSpacing: "0.12em" }}>
-              Administrador
-            </p>
-          </div>
-        </div>
-      </div>
+      <UserMenu />
 
       {/* Subtle gold bottom line */}
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[rgba(217,119,87,0.20)] to-transparent" />

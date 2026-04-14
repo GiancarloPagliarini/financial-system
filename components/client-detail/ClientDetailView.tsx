@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft, MoreHorizontal, Star } from "lucide-react";
-import { ChatInputBox } from "@/components/client-detail/ChatInputBox";
+import { LiveChat } from "@/components/client-detail/LiveChat";
 import { ConversationList } from "@/components/client-detail/ConversationList";
 import { ClientRightPanel } from "@/components/client-detail/ClientRightPanel";
 import type { Client, Conversation, ClientFile } from "@/lib/mock-data";
@@ -92,7 +92,7 @@ export function ClientDetailView({ client, conversations, files }: ClientDetailV
             <div className="h-px bg-border" />
 
             {/* Chat input */}
-            <ChatInputBox />
+            <LiveChat />
 
             {/* Past conversations */}
             {conversations.length > 0 && (
